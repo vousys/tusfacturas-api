@@ -12,7 +12,11 @@ Si. Podes renovar le plan API DEV las veces que necesites desde la plataforma we
 
 ### **¿La API de TusFacturasAPP tiene rate limit?**
 
-Sí. Conocé más sobre los [Límites de uso](api-factura-electronica-afip-facturacion-ventas/referencia-de-la-api-campos-para-crear-comprobantes-en-arca.md#limites-de-uso).
+Sí. Conoce más sobre los [Límites de uso](api-factura-electronica-afip-facturacion-ventas/referencia-de-la-api-campos-para-crear-comprobantes-en-arca.md#limites-de-uso).
+
+### Cuando intento facturar: ¿Los reintentos y errores consumen de mi cupo?
+
+En cualquiera de los métodos de facturación (sincrónico, asincrónico o por lotes), las operaciones que arrojen error no consumen tu cupo. Esto te permite volver a intentarlo hasta que se procesen correctamente. De todas formas, te recomendamos revisar y corregir el motivo del error antes de reenviar la solicitud.
 
 ### En la modalidad instantánea: ¿Puedo enviar la external reference? ¿Queda guardada?
 
