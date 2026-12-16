@@ -392,8 +392,14 @@ Antes de implementar o integrar con nuestra API, asegurate de revisar estos dos 
 
 * **Referencia completa de cada campo de la API:** descripción exacta, tipo de dato y uso correcto de cada parámetro.\
   👉 [Ver referencia de campos](../api-factura-electronica-afip-facturacion-ventas/referencia-de-la-api-campos-para-crear-comprobantes-en-arca.md#estructura-del-json-a-enviar)
-* **Tablas de Paises** : Obtene desde la [Consulta de Paises ARCA](../parametros/consulta-de-paises-afip.md), la información para completar los campos:   "pais\_comprobante\_id" y "pais\_destino\_id"
-* **Tabla de CUIT Pais**: Obtene desde la [Consulta de CUIT pais de ARCA](../parametros/consulta-de-cuit-pais-afip.md), la información para completar el campo: "cliente\_pais\_cuit"
+* **Tablas de Paises** : Obtene la información para completar los campos:   "pais\_comprobante\_id" y "pais\_destino\_id"
+
+&#x20;      👉 Ver [Consulta de Paises ARCA](../parametros/consulta-de-paises-afip.md)
+
+* **Tabla de CUIT Pais**: Obtene la información para completar el campo: "cliente\_pais\_cuit"\`
+
+&#x20;    👉 Ver [Consulta de CUIT pais de ARCA](../parametros/consulta-de-cuit-pais-afip.md)
+
 * **Tablas de referencia:** valores, códigos y parámetros que necesitas para que la API funcione correctamente.\
   👉 [Ver tablas de referencia](../parametros/tablas-de-referencia.md)
 * **Redondeos y cálculos básicos:** Conocé como se calculan los datos.\
