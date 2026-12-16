@@ -40,6 +40,10 @@ Si, podes enviarla y queda guardada. Tambien vas a recibir un hook cuando se emi
 
 Sí, podes utilizar nuestra plataforma de facturación electrónica incluso si tus clientes no son usuarios de TusFacturasAPP. Vos tendrías acceso como usuario principal y recibirías un instructivo de enlace con ARCA/AFIP para enviar manualmente a cada cliente. De esta forma, todas las facturas que emitan tus clientes a través del sistema tendrán curso legal y estarán validadas por ARCA.
 
+### **¿Dónde se alojan los datos?**
+
+Nuestros servidores se encuentran alojados fuera de Argentina, y tanto los plazos de conservación como el [Acuerdo de Tratamiento de Datos](https://www.tusfacturas.app/tdp.html) están publicados en nuestro sitio web, junto con los [Términos y condiciones](https://www.tusfacturas.app/terminos-y-condiciones.html) y [Políticas de Privacidad](https://www.tusfacturas.app/politicas-privacidad.html).
+
 ### **¿Tengo que mencionar a TusFacturasAPP en mi plataforma?**
 
 Sí. Si utilizas nuestra API como motor de facturación dentro de tu propia plataforma o sistema, debes informarlo de forma visible en tu sitio web, incluyendo un enlace a [www.tusfacturas.app](https://www.tusfacturas.app), identificando a TusFacturasAPP® como proveedor del Servicio API para facturación electrónica Argentina. Podes usar una mención del estilo: _“Servicio API para facturación electrónica Argentina_ _provisto por_ [_TusFacturasAPP®_](https://www.tusfacturas.app)_”_.
@@ -49,6 +53,26 @@ Lo que **no** está permitido es revender o presentar el servicio como propio, b
 ### **¿Qué contabiliza como un request?**
 
 Un request es cualquier petición realizada a la API, independientemente del método utilizado o si devuelve éxito o error.  Conoce más sobre [cómo se contabiliza el cupo API](https://ayuda.tusfacturas.app/es/articles/14657130-como-se-consume-el-cupo-de-la-api)&#x20;
+
+### **¿Qué canales de soporte ofrecen?**&#x20;
+
+Brindamos soporte técnico humano vía chat y correo electrónico los días hábiles de 8:00 a 16:00 hs (ARG), complementado las 24 horas por nuestro asistente con IA y el Centro de Ayuda, y&#x20;
+
+### ¿Cómo notifican ante un cambio en el servicio?
+
+Te notificamos cualquier cambio en la API por correo electrónico con antelación.&#x20;
+
+### **¿Cuál es la disponibilidad del servicio?**
+
+No ofrecemos un SLA contractual comprometido debido a que los servicios de facturación dependen directamente de los web services de ARCA, los cuales pueden presentar intermitencias externas a nuestra infraestructura.
+
+### ¿Cómo funciona la prevención de duplicados? ¿Trabajan con Idempotencia?
+
+La plataforma no utiliza una clave de idempotencia bloqueante pero permite enviar tu propio identificador en el campo external\_reference. Dado que algunos flujos comerciales requieren reutilizar éste campo, la plataforma no restringe su unicidad, por lo que ante una pérdida de conexión o timeout recomendamos consultar el comprobante por su external\_reference antes de reintentar la emisión.
+
+### **¿Se pueden personalizar los PDF y los correos enviados a los clientes finales?**
+
+Sí. Si utilizas los PDF generados por TusFacturasAPP, podes personalizar el logo, los datos de la cabecera, elegir entre distintos estilos de diseño de PDF y configurar el campo Reply-To con el correo de tu cliente para que reciba allí las respuestas. Si preferis diseñar y generar tu propio PDF, la respuesta de la API te devuelve el CAE, su fecha de vencimiento y el campo afip\_qr con la cadena de texto exacta para que armes el código QR oficial.
 
 ### **¿La URL de descarga de PDF cuenta como un request?**
 
