@@ -1,12 +1,14 @@
 ---
 description: >-
   Consulta desde la API de facturación electrónica de TusFacturas.app, la lista
-  de paises definidos por AFIP
+  de paises definidos por ARCA
 ---
 
-# Consulta de Países en AFIP
+# Consulta de Países en ARCA
 
 ### Parámetros: Consulta de paises&#x20;
+
+Se utilizan para los comprobantes tipo "E", para el campo "pais\_comprobante\_id" y "pais\_destino\_id"
 
 {% hint style="success" %}
 <mark style="color:green;">`POST`</mark>    `https://www.tusfacturas.app/app/api/v2/tablas_referencia/`<mark style="color:purple;">**`paises`**</mark>

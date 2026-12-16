@@ -1,12 +1,14 @@
 ---
 description: >-
   Consulta desde la API de facturación electrónica de TusFacturas.app, la lista
-  de CUIT pais definidos por AFIP
+  de CUIT pais definidos por ARCA
 ---
 
-# Consulta de CUITs País en AFIP
+# Consulta de CUITs País en ARCA
 
 ### Parámetros: Consulta de cuit país
+
+Ésta informacion se utiliza para los comprobantes "E", para el campo "cliente\_pais\_cuit"
 
 {% hint style="success" %}
 <mark style="color:green;">`POST`</mark>    `https://www.tusfacturas.app/app/api/v2/tablas_referencia/`<mark style="color:purple;">**`cuit_pais`**</mark>
