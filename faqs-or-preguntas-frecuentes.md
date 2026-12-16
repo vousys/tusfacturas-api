@@ -6,6 +6,20 @@ description: >-
 
 # FAQs | Preguntas generales
 
+### **¿Cómo se conforma el número de comprobante?**
+
+En Argentina (ARCA), el número de un comprobante fiscal se compone de 13 dígitos separados por un guion (`00000-00000000`):
+
+* Primeros 5 dígitos (izquierda): Identifican el Punto de Venta (se completa con ceros a la izquierda).
+* Últimos 8 dígitos (derecha): Es el número correlativo del comprobante (también se completa con ceros a la izquierda).
+
+Ejemplo: `00003-00000142`
+
+* `00003` → Corresponde al Punto de Venta 3.
+* `00000142` → Es el comprobante número 142 emitido desde ese punto de venta.
+
+Regla importante: La numeración es correlativa e independiente por cada punto de venta y por cada tipo de comprobante. Por ejemplo, en el Punto de Venta `00003` podes tener la Factura A `00003-00000142` y, al mismo tiempo, la Nota de Crédito A `00003-00000001` o la Factura B `00003-00000050`, ya que cada tipo lleva su propio contador.
+
 ### **¿Puedo renovar mi plan API DEV?**
 
 Si. Podes renovar le plan API DEV las veces que necesites desde la plataforma web. Mas info: [cómo renovar mi plan API DEV](https://ayuda.tusfacturas.app/es/articles/16627537-como-renuevo-mi-plan-api-dev)
