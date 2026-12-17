@@ -74,7 +74,7 @@ Así se anidan los bloques dentro del JSON. Cada nombre lleva a su tabla de camp
     * `producto` (uno por concepto)
   * `tributos` (solo si aplica)
   * `comprobantes_asociados` (solo notas de crédito y débito)
-  * `rg_especiales` (solo si aplica alguna RG)
+  * `rg_especiales` (Solo comprobantes MiPyme y/o si aplica alguna RG )
   * `pagos` (opcional)
   * `tags` (opcional)
   * `datos_informativos` (opcional)
@@ -260,7 +260,7 @@ Este JSON muestra todos los bloques juntos para que veas dónde va cada uno. **N
 
 #### **Comprobantes disponibles**
 
-Con la API podés emitir, entre otros:
+Con la API podes emitir, entre otros:
 
 * **Factura A / B / C / E / M / MiPyme**
 * **Nota de Crédito A / B / C / E / MiPyme**
