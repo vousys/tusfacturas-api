@@ -8,7 +8,7 @@ description: >-
 
 ### Parámetros: Consulta de cuit país
 
-Ésta informacion se utiliza para los comprobantes "E", para el campo "cliente\_pais\_cuit"
+Éste método devuelve la lista de CUIT países tal como la publica ARCA. Se utiliza en los comprobantes tipo "E" para completar el campo "cliente\_pais\_cuit"
 
 {% hint style="success" %}
 <mark style="color:green;">`POST`</mark>    `https://www.tusfacturas.app/app/api/v2/tablas_referencia/`<mark style="color:purple;">**`cuit_pais`**</mark>
@@ -27,9 +27,19 @@ Los requests se cuentan individualmente por cada método utilizado. [¿Cómo se 
 | apitoken  | string | Tus credenciales de acceso |
 | usertoken | string | Tus credenciales de acceso |
 
-{% tabs %}
-{% tab title="200 En caso de no existir errores, se devolverá la variable error con un valor " %}
+#### Ejemplo del JSON a enviar
+
+```json
+{ 
+ "usertoken" :  "xxx",
+"apikey"    :  "xxxx",
+"apitoken"  :  "xxxxx" 
+}
 ```
+
+#### Ejemplo del JSON de respuesta
+
+```json
 {
         "error":     "N",
         "errores":   [ "" ],
@@ -38,18 +48,6 @@ Los requests se cuentan individualmente por cada método utilizado. [¿Cómo se 
                         {"id":"50000003015","descripcion":"AFGANISTAN - Persona Fisica"}
                   ] 
  }
-```
-{% endtab %}
-{% endtabs %}
-
-### Ejemplo del JSON a enviar
-
-```
-{ 
- "usertoken" :  "xxx",
-"apikey"    :  "xxxx",
-"apitoken"  :  "xxxxx" 
-}
 ```
 
 Podes encontrar la lista completa en éste documento, desde la web de ARCA:

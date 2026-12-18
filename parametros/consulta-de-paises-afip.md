@@ -6,9 +6,9 @@ description: >-
 
 # Consulta de Países en ARCA
 
-### Parámetros: Consulta de paises&#x20;
+### Parámetros: Consulta de países&#x20;
 
-Se utilizan para los comprobantes tipo "E", para el campo "pais\_comprobante\_id" y "pais\_destino\_id"
+Éste método devuelve la lista de países tal como la publica ARCA. Se utiliza en los comprobantes tipo "E" para completar los campos `pais_comprobante_id` y `pais_destino_id`&#x20;
 
 {% hint style="success" %}
 <mark style="color:green;">`POST`</mark>    `https://www.tusfacturas.app/app/api/v2/tablas_referencia/`<mark style="color:purple;">**`paises`**</mark>
@@ -27,7 +27,7 @@ Los requests se cuentan individualmente por cada método utilizado. [¿Cómo se 
 | apitoken  | string | Tus credenciales de acceso  |
 | usertoken | string | Tus credenciales de acceso. |
 
-### Estructura del JSON a enviar
+#### Estructura del JSON a enviar
 
 {% code title="JSON" %}
 ```
@@ -38,3 +38,19 @@ Los requests se cuentan individualmente por cada método utilizado. [¿Cómo se 
 }
 ```
 {% endcode %}
+
+#### Estructura del JSON de respuesta
+
+```
+{
+	"error": "N",
+	"errores": [
+		""
+	],
+	"items": [
+		{
+			"id": 250,
+			"descripcion": "AAE Tierra del Fuego - ARGENTINA"
+		},
+]}		
+```

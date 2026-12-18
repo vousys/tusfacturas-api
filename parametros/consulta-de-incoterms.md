@@ -8,6 +8,8 @@ description: >-
 
 ### Parámetros: Consulta de Incoterms
 
+Éste método devuelve la lista de incoterms directo desde ARCA. Se utiliza en los comprobantes tipo "E" para completar el campo "incoterms\_tipo\_id" y solo podras obtener la información para tu CUIT cuando el mismo se encuentre enlazado con ARCA.
+
 {% hint style="success" %}
 <mark style="color:green;">`POST`</mark>    `https://www.tusfacturas.app/app/api/v2/tablas_referencia/`<mark style="color:purple;">**`incoterms`**</mark>
 {% endhint %}
@@ -25,9 +27,22 @@ Los requests se cuentan individualmente por cada método utilizado. [¿Cómo se 
 | apitoken  | string | Tus credenciales de acceso |
 | usertoken | string | Tus credenciales de acceso |
 
-{% tabs %}
-{% tab title="200 En caso de no existir errores, se devolverá la variable error con un valor " %}
+
+
+#### Ejemplo de JSON a enviar
+
+```json
+{
+"usertoken" :  "xxxx",
+"apikey"    :  "xxx",
+"apitoken"  :  "xxxx"
+}
 ```
+
+#### Ejemplo del JSON respuesta
+
+```json
+ 
 {
     "error":     "N",
     "errores":   
@@ -38,17 +53,5 @@ Los requests se cuentan individualmente por cada método utilizado. [¿Cómo se 
                        {"id":"FCA","descripcion":"FCA - Vigente del 20100101 a hoy"}
 
               ]
-}
-```
-{% endtab %}
-{% endtabs %}
-
-### Ejemplo de JSON a enviar
-
-```
-{
-"usertoken" :  "xxxx",
-"apikey"    :  "xxx",
-"apitoken"  :  "xxxx"
 }
 ```
