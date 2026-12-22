@@ -76,7 +76,7 @@ Más info:  [Adecuación al Régimen de Transparencia Fiscal Provincial: configu
 | Campo a enviar | Descripcion                                                                                                                                                 |
 | -------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | fecha\_inicio  | REQUERIDO - Una leyenda predeterminada que saldrá impresa en todos los comprobantes que emitas.                                                             |
-| texto          | REQUERIDO - El texto que se imprimirá dentro del bloque de "Regimen de transparencia fiscal", indicando la adecuación de tu provincia. Máx: 100 caracteres. |
+| texto          | REQUERIDO - El texto que se imprimirá dentro del bloque de "Regimen de transparencia fiscal", indicando la adecuación de tu provincia. Máx: 255 caracteres. |
 
 ### JSON De ejemplo a enviar
 
