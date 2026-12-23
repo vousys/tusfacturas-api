@@ -32,6 +32,49 @@ Sí. Conoce más sobre los [Límites de uso](api-factura-electronica-afip-factur
 
 En cualquiera de los métodos de facturación (sincrónico, asincrónico o por lotes), las operaciones que arrojen error no consumen tu cupo. Esto te permite volver a intentarlo hasta que se procesen correctamente. De todas formas, te recomendamos revisar y corregir el motivo del error antes de reenviar la solicitud.
 
+### ¿Qué sucede cuando ARCA está fuera de servicio?
+
+Cuando los servidores de ARCA presentan caídas o timeouts (errores 500/503 o `Service Unavailable`), el comportamiento depende del método de facturación que esté usando tu ERP:
+
+* Método asincrónico (recomendado): La venta no se pierde ni requiere que armes una cola de reintentos propia. Queda programada en TusFacturasApp hasta que los servicios de ARCA se restablecen, momento en el que la plataforma intenta emitirla nuevamente de forma automática.
+* Método instantáneo (síncrono): Al intentar obtener el CAE en el momento, la llamada devolverá error. En este caso, tu ERP debe capturar la falla y dejar el comprobante en estado "Pendiente de autorización" para reintentar más tarde en el mismo orden de facturación que tenias. Respeta el orden cronológico: Procesá los comprobantes de más antiguo a más nuevo dentro de cada punto de venta para mantener coherencia en fechas y correlatividad.
+* Contingencia: TusFacturasAPP no tiene implementado métodos de contingencia CAEA.
+
+#### ¿Qué pasa si entran dos solicitudes simultáneas para el mismo punto de venta?
+
+ARCA exige una numeración correlativa y estricta por cada par `(Punto de Venta + Tipo de Comprobante)`. Cómo se resuelve la concurrencia en TusFacturasApp depende del modo de emisión:
+
+* Ventas asincrónicas: Si entran dos solicitudes en el mismo instante, ambas se aceptan y se procesan sin conflicto. La numeración no se reserva al guardar la venta en la cola de TusFacturasApp, sino que se asigna recién al momento efectivo de la emisión ante ARCA, garantizando la correlatividad.
+*   Ventas instantáneas: Se produce una colisión (condición de carrera). La primera solicitud se emitirá correctamente, y la segunda será rechazada al intentar emitirse (por error de numeración/bloqueo momentáneo del punto de venta).
+
+
+
+#### Solicitud enviada pero respuesta no recibida (Timeout)
+
+Este es el escenario de incertidumbre clásico: tu ERP envió el POST a TusFacturasApp, se cortó la conexión (timeout de red) y no sabés si la factura se emitió o no.
+
+* Regla de oro: Nunca reenvíes la misma solicitud sin antes consultar el estado.
+*   Cómo resolverlo:
+
+    1. Consultá el comprobante en la API de TusFacturasApp usando el identificador único que enviaste desde tu ERP (ej. el campo de referencia externa  ) o consultando el último comprobante autorizado para ese punto de venta y tipo de factura.
+    2. Si el comprobante no existe en TusFacturasApp/ARCA, es seguro reintentar la emisión.
+
+
+
+#### CAE obtenido pero ERP sin recibir la confirmación
+
+Si TusFacturasApp logró obtener el CAE ante ARCA, pero la respuesta hacia tu ERP falló al volver (por caída de tu servidor, timeout o error de procesamiento al guardar en tu base de datos).
+
+* Cómo resolverlo: Es análogo al caso anterior, pero con la certeza de que el comprobante ya es fiscalmente válido en ARCA.
+* Solución técnica:
+  * Implementá un proceso de conciliación/polling en tu ERP: para las facturas que quedaron en estado `"Enviando..."` por más de X segundos, dispará una consulta a la API de estado de comprobante de TusFacturasApp.
+  * Al recibir la respuesta exitosa, guarda la información y el link al PDF en tu base de datos local.
+  * Si trabajas con las ventas asincrónicas, el webhook de TusFacturasApp terminará notificando el éxito si tu endpoint vuelve a estar online.
+
+#### ¿Qué pasa si no recibo el webhook?
+
+Los webhooks de TusFacturasAPP operan bajo la garantía _"at-least-once delivery"_ (al menos una entrega). Si tu servidor tarda mucho en responder (ej. no devuelve un HTTP `200 OK` rápido) o hay un reintento de red, TusFacturasApp te enviará la misma notificación más de una vez. Consulta los [Reintentos de Webhooks](api-factura-electronica-afip-facturacion-ventas/webhooks-notificaciones.md#reintentos) para conocer hasta cuántas veces se reintenta.&#x20;
+
 ### En la modalidad instantánea: ¿Puedo enviar la external reference? ¿Queda guardada?
 
 Si, podes enviarla y queda guardada. Tambien vas a recibir un hook cuando se emita o se detecte error.
